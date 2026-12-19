@@ -5,6 +5,12 @@ from rich.color import Color, ColorSystem, ColorType
 from rich.style import Style, StyleStack
 
 
+@pytest.mark.parametrize("style", ["rgb(1,,3) on black", "white on rgb(1,,3)"])
+def test_parse_error_invalid_rgb_color(style: str) -> None:
+    with pytest.raises(errors.StyleSyntaxError):
+        Style.parse(style)
+
+
 def test_str():
     assert str(Style(bold=False)) == "not bold"
     assert str(Style(color="red", bold=False)) == "not bold red"

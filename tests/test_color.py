@@ -73,6 +73,7 @@ def test_parse_success() -> None:
     assert Color.parse("rgb(90,100,110)") == Color(
         "rgb(90,100,110)", ColorType.TRUECOLOR, None, ColorTriplet(90, 100, 110)
     )
+    assert Color.parse("rgb(0, 128, 255)").triplet == ColorTriplet(0, 128, 255)
 
 
 def test_from_triplet() -> None:
@@ -110,6 +111,14 @@ def test_parse_error() -> None:
         Color.parse("nosuchcolor")
     with pytest.raises(ColorParseError):
         Color.parse("#xxyyzz")
+
+
+@pytest.mark.parametrize(
+    "color", ["rgb(,2,3)", "rgb(1,,3)", "rgb(1,2,)", "rgb(1, ,3)", "rgb(1,2 0,3)"]
+)
+def test_parse_error_invalid_rgb_component(color: str) -> None:
+    with pytest.raises(ColorParseError):
+        Color.parse(color)
 
 
 def test_get_ansi_codes() -> None:
