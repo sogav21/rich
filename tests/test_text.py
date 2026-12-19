@@ -453,6 +453,17 @@ def test_right_crop():
     assert text._spans == [Span(0, 3, "red")]
 
 
+@pytest.mark.parametrize("amount", [-1, 0, 3, 10])
+def test_right_crop_bounds(amount):
+    text = Text()
+    text.append("abc", "red")
+    text.right_crop(amount)
+    expected = "abc" if amount <= 0 else ""
+    assert text.plain == expected
+    assert len(text) == len(expected)
+    assert text.spans == ([Span(0, 3, "red")] if expected else [])
+
+
 def test_wrap_3():
     text = Text("foo bar baz")
     lines = text.wrap(Console(), 3)
