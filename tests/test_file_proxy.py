@@ -37,6 +37,20 @@ def test_new_lines():
     assert file.getvalue() == "-\n-\n"
 
 
+def test_write_character_count() -> None:
+    file = io.StringIO()
+    console = Console(file=file)
+    file_proxy = FileProxy(console, file)
+
+    assert file_proxy.write("") == 0
+    assert file_proxy.write("é👩") == 2
+    assert file.getvalue() == ""
+    assert file_proxy.write("!\na") == 3
+    assert file.getvalue() == "é👩!\n"
+    file_proxy.flush()
+    assert file.getvalue() == "é👩!\na\n"
+
+
 def test_isatty():
     """Check isatty is proxied
 
